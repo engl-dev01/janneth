@@ -72,22 +72,29 @@ const memorySignature = document.getElementById("memorySignatureText");
 const memoryReturn = document.getElementById("memoryReturn");
 
 const heartPositions = [
+  // 1 — TOP NOTCH
   { x: 50, y: 35 },
 
-  { x: 42, y: 29 },
-  { x: 33, y: 30 },
-  { x: 25, y: 36 },
-  { x: 22, y: 45 },
-  { x: 26, y: 55 },
-  { x: 34, y: 65 },
+  // 2–5 — LEFT SIDE
+  { x: 40, y: 29 },
+  { x: 25, y: 32 },
+  { x: 18, y: 41 },
+  { x: 24, y: 52 },
 
-  { x: 50, y: 70 }, //82
+  // 6 — LOWER LEFT
+  { x: 36, y: 62 },
 
-  { x: 66, y: 65 },
-  { x: 74, y: 55 },
-  { x: 78, y: 45 },
-  { x: 75, y: 36 },
-  { x: 67, y: 30 },
+  // 7 — BOTTOM POINT
+  { x: 50, y: 70 },
+
+  // 8 — LOWER RIGHT
+  { x: 64, y: 62 },
+
+  // 9–12 — RIGHT SIDE
+  { x: 76, y: 52 },
+  { x: 82, y: 41 },
+  { x: 75, y: 32 },
+  { x: 60, y: 29 },
 ];
 let opened = false;
 
@@ -394,8 +401,6 @@ function transitionToOurUniverse() {
    * -----------------------------------------------
    */
 
-  createConstellation();
-
   /*
    * -----------------------------------------------
    * STEP 4
@@ -412,87 +417,116 @@ function transitionToOurUniverse() {
   }, 1400);
 }
 
-/* =========================================================
-   CREATE CONSTELLATION
-========================================================= */
-
 function createConstellation() {
-  console.log("🌟 Creating constellation...");
+  return;
+
+  console.log("🌟 Creating FINAL constellation...");
 
   constellationLines.innerHTML = "";
 
   /*
-   * The center of the constellation
-   * is our original star.
+   * Get ONLY the five memory stars.
    */
 
-  const center = {
-    x: 50,
-    y: 50,
-  };
+  const stars = Array.from(
+    document.querySelectorAll(".our-universe .memory-star"),
+  ).filter((star) => !star.classList.contains("memory-star-6"));
+
+  console.log("⭐ Memory stars found:", stars.length);
+
+  if (stars.length !== 5) {
+    console.warn("⚠️ Expected 5 memory stars, found:", stars.length);
+
+    return;
+  }
 
   /*
-   * Five surrounding stars.
+   * IMPORTANT:
    *
-   * These coordinates match the CSS.
+   * Sort them according to their
+   * memory-star number.
+   *
+   * 1 → Beginning
+   * 2 → Moments
+   * 3 → Little Things
+   * 4 → Wishes
+   * 5 → Final memory
    */
 
-  const stars = [
-    {
-      x: 50,
-      y: 31,
-    },
+  stars.sort((a, b) => {
+    const aNumber = Number(a.className.match(/memory-star-(\d+)/)?.[1]);
 
-    {
-      x: 28,
-      y: 47,
-    },
+    const bNumber = Number(b.className.match(/memory-star-(\d+)/)?.[1]);
 
-    {
-      x: 72,
-      y: 47,
-    },
-
-    {
-      x: 36,
-      y: 70,
-    },
-
-    {
-      x: 64,
-      y: 70,
-    },
-  ];
+    return aNumber - bNumber;
+  });
 
   /*
-   * Draw a line from the original star
-   * to every surrounding star.
+   * SVG dimensions.
    */
 
-  stars.forEach((star, index) => {
+  const svgRect = constellationLines.getBoundingClientRect();
+
+  /*
+   * Convert each REAL star position
+   * into SVG coordinates.
+   */
+
+  const positions = stars.map((star) => {
+    const rect = star.getBoundingClientRect();
+
+    return {
+      x: ((rect.left + rect.width / 2 - svgRect.left) / svgRect.width) * 100,
+
+      y: ((rect.top + rect.height / 2 - svgRect.top) / svgRect.height) * 100,
+    };
+  });
+
+  /*
+   * Connect:
+   *
+   * 1 → 2
+   * 2 → 3
+   * 3 → 4
+   * 4 → 5
+   */
+
+  for (let i = 0; i < positions.length - 1; i++) {
+    const current = positions[i];
+
+    const next = positions[i + 1];
+
     const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-
-    line.setAttribute("x1", center.x);
-
-    line.setAttribute("y1", center.y);
-
-    line.setAttribute("x2", star.x);
-
-    line.setAttribute("y2", star.y);
 
     line.classList.add("constellation-line");
 
+    line.setAttribute("x1", current.x);
+
+    line.setAttribute("y1", current.y);
+
+    line.setAttribute("x2", next.x);
+
+    line.setAttribute("y2", next.y);
+
     /*
-     * Each line appears slightly
-     * after the previous one.
+     * Give every line an identifier
+     * so we can debug it.
      */
 
-    line.style.animationDelay = `${index * 0.35}s`;
+    line.dataset.connection = `${i + 1}-${i + 2}`;
+
+    line.dataset.line = i;
+
+    const dx = next.x - current.x;
+    const dy = next.y - current.y;
+    const length = Math.sqrt(dx * dx + dy * dy);
+
+    line.style.setProperty("--line-length", length);
 
     constellationLines.appendChild(line);
-  });
+  }
 
-  console.log("🌟 Constellation created!");
+  console.log(`✨ Created ${positions.length - 1} constellation lines`);
 }
 
 /* =========================================================
@@ -607,17 +641,6 @@ const memoryData = {
     ],
   },
 
-  // moments: {
-  //   eyebrow: "Some moments stay forever.",
-
-  //   heading: "Our favorite moments...",
-
-  //   message:
-  //     "If I could keep any moments forever, these would be some of them.",
-
-  //   signature: "Some moments are worth keeping forever.",
-  // },
-
   "our-moments": {
     eyebrow: "OUR MOMENTS",
 
@@ -670,18 +693,6 @@ const memoryData = {
     ],
   },
 
-  // future: {
-  //   eyebrow: "And there's still so much ahead.",
-
-  //   heading: "Our future...",
-
-  //   message:
-  //     "I don't know everything that comes next. But I know who I want beside me.",
-
-  //   signature:
-  //     "And I hope there are still a billion more moments waiting for us.",
-  // },
-
   wishes: {
     eyebrow: "My wishes for you...",
     wishes: [
@@ -699,8 +710,6 @@ const memoryData = {
 
       "I wish you always have someone beside you when you need one.",
 
-      "I wish you never forget how amazing you are.",
-
       "I wish you find happiness in the smallest things.",
 
       "I wish every new chapter brings you something beautiful.",
@@ -709,8 +718,20 @@ const memoryData = {
 
       "I wish we keep finding our way back to each other.",
 
-      "My 13th wish is simply this: that I get to keep making memories with you.",
+      "My 12th wish is simply this: that I get to keep making memories with you.",
     ],
+  },
+
+  future: {
+    eyebrow: "And there's still so much ahead.",
+
+    heading: "Our future...",
+
+    message:
+      "I don't know everything that comes next. But I know who I want beside me.",
+
+    signature:
+      "And I hope there are still a billion more moments waiting for us.",
   },
 };
 
@@ -721,6 +742,34 @@ const memoryData = {
 const memoryStars = document.querySelectorAll(".memory-star");
 
 let selectedMemory = null;
+
+let visitedMemories = new Set();
+
+let actuallyVisitedMemories = new Set();
+
+function markMemoryActuallyVisited(memory) {
+  actuallyVisitedMemories.add(memory);
+
+  const star = document.querySelector(`.memory-star[data-memory="${memory}"]`);
+
+  if (star) {
+    star.classList.add("visited");
+  }
+
+  checkAllMemoriesActuallyVisited();
+}
+
+function checkAllMemoriesActuallyVisited() {
+  if (actuallyVisitedMemories.size !== 5) {
+    return;
+  }
+
+  console.log("All five memories were actually opened.");
+
+  setTimeout(() => {
+    completeOurUniverse();
+  }, 1200);
+}
 
 memoryStars.forEach((star) => {
   star.addEventListener("click", () => {
@@ -792,6 +841,47 @@ function selectMemory(star, memory) {
   console.log("⭐ Selected:", data.title);
 }
 
+function revealConstellationLine(memory) {
+  return;
+
+  const star = document.querySelector(`.memory-star[data-memory="${memory}"]`);
+
+  if (!star) {
+    return;
+  }
+
+  const starNumber = parseInt(
+    Array.from(star.classList)
+      .find((className) => className.startsWith("memory-star-"))
+      ?.replace("memory-star-", ""),
+  );
+
+  /*
+   * The line index is:
+   *
+   * Star 1 → line 0
+   * Star 2 → line 1
+   * Star 3 → line 2
+   * ...
+   */
+
+  // const lineIndex = starNumber - 1;
+  const lineIndex = starNumber - 2;
+  if (lineIndex < 0) return;
+
+  const line = constellationLines.querySelector(
+    `.constellation-line[data-line="${lineIndex}"]`,
+  );
+
+  if (!line) {
+    return;
+  }
+
+  line.classList.add("visible");
+
+  console.log(`✨ Path revealed after ${memory}`);
+}
+
 function enterMemory(memory) {
   const data = memoryData[memory];
 
@@ -799,6 +889,7 @@ function enterMemory(memory) {
 
   console.log("🚀 Entering:", data.title);
 
+  markMemoryActuallyVisited(memory);
   /*
    * Hide the destination text.
    */
@@ -1179,7 +1270,7 @@ function resetWishes() {
 
   wishesList = [];
 
-  wishCounter.textContent = "0 / 13";
+  wishCounter.textContent = "0 / 12";
 
   wishNumber.textContent = "";
 
@@ -1291,50 +1382,6 @@ memoryGalleryTrack.addEventListener("scroll", () => {
   }
 });
 
-// wishStar.addEventListener("click", () => {
-//   if (currentWish >= wishesList.length) {
-//     return;
-//   }
-
-//   currentWish++;
-
-//   /* Shooting star */
-
-//   createShootingStar();
-
-//   /* Star animation */
-
-//   wishStar.classList.remove("revealing");
-
-//   void wishStar.offsetWidth;
-
-//   wishStar.classList.add("revealing");
-
-//   /* Remove previous text */
-
-//   wishNumber.classList.remove("show");
-
-//   wishText.classList.remove("show");
-
-//   setTimeout(() => {
-//     wishNumber.textContent = "WISH " + currentWish;
-
-//     wishText.textContent = wishesList[currentWish - 1];
-
-//     wishCounter.textContent = currentWish + " / " + wishesList.length;
-
-//     wishNumber.classList.add("show");
-
-//     wishText.classList.add("show");
-
-//     /* Final wish */
-
-//     if (currentWish === wishesList.length) {
-//       wishesScene.classList.add("final-wish");
-//     }
-//   }, 250);
-// });
-
 wishStar.addEventListener("click", revealNextWish);
 
 function revealNextWish() {
@@ -1407,40 +1454,6 @@ function revealNextWish() {
          * Give the final star time to
          * reach its heart position.
          */
-
-        // setTimeout(() => {
-        //   /*
-        //    * Create all connecting lines.
-        //    */
-
-        //   createHeartConstellationLines();
-
-        //   /*
-        //    * Start drawing them.
-        //    */
-
-        //   const lines = heartConstellationLines.querySelectorAll(
-        //     ".heart-constellation-line",
-        //   );
-
-        //   lines.forEach((line, index) => {
-        //     setTimeout(() => {
-        //       line.classList.add("drawing");
-        //     }, index * 100);
-        //   });
-
-        //   /*
-        //    * Activate the completed
-        //    * constellation glow.
-        //    */
-
-        //   setTimeout(
-        //     () => {
-        //       wishesScene.classList.add("heart-complete");
-        //     },
-        //     lines.length * 100 + 900,
-        //   );
-        // }, 900);
 
         setTimeout(() => {
           revealHeartConstellation();
@@ -1603,4 +1616,392 @@ function revealHeartConstellation() {
     },
     lines.length * 140 + 500,
   );
+}
+
+function createFinaleFlash() {
+  let flash = document.getElementById("finaleFlash");
+
+  if (flash) {
+    return flash;
+  }
+
+  flash = document.createElement("div");
+
+  flash.id = "finaleFlash";
+
+  document.getElementById("birthdayScene").appendChild(flash);
+
+  return flash;
+}
+
+async function completeOurUniverse() {
+  console.log("🌌 All memories visited.");
+  console.log("🌟 Completing constellation...");
+
+  // Show all constellation lines
+  ourUniverse.classList.add("final-constellation");
+
+  // Let her see the completed constellation
+  await wait(3500);
+
+  console.log("🌌 Transitioning to the future...");
+
+  // Start fading the entire universe away
+  ourUniverse.classList.add("universe-fade-out");
+
+  // Give the fade time to complete
+  await wait(3000);
+
+  // Hide Our Universe
+  ourUniverse.classList.remove("active");
+
+  ourUniverse.classList.remove("final-constellation");
+
+  ourUniverse.classList.remove("universe-fade-out");
+
+  // Show the Future finale
+  showFutureFinale();
+}
+
+// function showFutureFinale(flash) {
+//   const data = memoryData.future;
+
+//   if (!data) {
+//     console.error("❌ Future memory is missing.");
+
+//     flash.classList.remove("active");
+
+//     return;
+//   }
+
+//   /*
+//    * Create the finale container.
+//    */
+
+//   let finale = document.getElementById("futureFinale");
+
+//   if (!finale) {
+//     finale = document.createElement("section");
+
+//     finale.id = "futureFinale";
+
+//     finale.className = "future-finale";
+
+//     finale.innerHTML = `
+
+//       <div
+//         class="future-finale-stars"
+//         id="futureFinaleStars"
+//       ></div>
+
+//       <div
+//         class="future-finale-content"
+//         id="futureFinaleContent"
+//       >
+
+//         <div
+//           class="future-finale-eyebrow"
+//           id="futureFinaleEyebrow"
+//         ></div>
+
+//         <h2
+//           class="future-finale-heading"
+//           id="futureFinaleHeading"
+//         ></h2>
+
+//         <p
+//           class="future-finale-message"
+//           id="futureFinaleMessage"
+//         ></p>
+
+//         <p
+//           class="future-finale-signature"
+//           id="futureFinaleSignature"
+//         ></p>
+
+//         <button
+//   class="future-return"
+//   id="futureReturn"
+//   type="button"
+// >
+//   ✦ Revisit Our Universe
+// </button>
+
+//       </div>
+
+//     `;
+
+//     scene.appendChild(finale);
+//   }
+//   const futureReturn = document.getElementById("futureReturn");
+
+//   futureReturn.onclick = () => {
+//     resetOurUniverse();
+//   };
+
+//   /*
+//    * Fill in Future content.
+//    */
+
+//   document.getElementById("futureFinaleEyebrow").textContent = data.eyebrow;
+
+//   document.getElementById("futureFinaleHeading").textContent = data.heading;
+
+//   document.getElementById("futureFinaleMessage").textContent = data.message;
+
+//   document.getElementById("futureFinaleSignature").textContent = data.signature;
+
+//   /*
+//    * Create the new background stars.
+//    */
+
+//   createFutureStars();
+
+//   /*
+//    * Start fading from white
+//    * back into space.
+//    */
+
+//   finale.classList.add("visible");
+
+//   setTimeout(() => {
+//     flash.classList.remove("active");
+//   }, 100);
+
+//   /*
+//    * Finally reveal the words.
+//    */
+
+//   setTimeout(() => {
+//     document.getElementById("futureFinaleContent").classList.add("visible");
+//   }, 2500);
+
+//   console.log("🌌 Future finale started.");
+// }
+
+function showFutureFinale() {
+  console.log("🌌 Future finale started.");
+
+  const data = memoryData.future;
+
+  if (!data) {
+    console.error("❌ Future memory is missing.");
+
+    return;
+  }
+
+  let finale = document.getElementById("futureFinale");
+
+  if (!finale) {
+    finale = document.createElement("section");
+
+    finale.id = "futureFinale";
+
+    finale.className = "future-finale";
+
+    finale.innerHTML = `
+
+      <div
+        class="future-finale-stars"
+        id="futureFinaleStars"
+      ></div>
+
+      <div
+        class="future-finale-content"
+        id="futureFinaleContent"
+      >
+
+        <div
+          class="future-finale-eyebrow"
+          id="futureFinaleEyebrow"
+        ></div>
+
+        <h2
+          class="future-finale-heading"
+          id="futureFinaleHeading"
+        ></h2>
+
+        <p
+          class="future-finale-message"
+          id="futureFinaleMessage"
+        ></p>
+
+        <p
+          class="future-finale-signature"
+          id="futureFinaleSignature"
+        ></p>
+
+        <button
+          class="future-return"
+          id="futureReturn"
+          type="button"
+        >
+          ✦ Back to Our Universe
+        </button>
+
+      </div>
+
+    `;
+
+    scene.appendChild(finale);
+  }
+
+  /*
+   * Fill Future content
+   */
+
+  document.getElementById("futureFinaleEyebrow").textContent = data.eyebrow;
+
+  document.getElementById("futureFinaleHeading").textContent = data.heading;
+
+  document.getElementById("futureFinaleMessage").textContent = data.message;
+
+  document.getElementById("futureFinaleSignature").textContent = data.signature;
+
+  /*
+   * Create the Future background stars
+   */
+
+  createFutureStars();
+
+  /*
+   * Show Future
+   */
+
+  requestAnimationFrame(() => {
+    finale.classList.add("visible");
+  });
+
+  /*
+   * Reveal the text slightly after
+   * the space appears.
+   */
+
+  setTimeout(() => {
+    document.getElementById("futureFinaleContent").classList.add("visible");
+  }, 1800);
+
+  /*
+   * Back button
+   */
+
+  const futureReturn = document.getElementById("futureReturn");
+
+  futureReturn.onclick = () => {
+    resetOurUniverse();
+  };
+}
+
+function createFutureStars() {
+  const container = document.getElementById("futureFinaleStars");
+
+  if (!container) {
+    return;
+  }
+
+  container.innerHTML = "";
+
+  for (let i = 0; i < 90; i++) {
+    const star = document.createElement("span");
+
+    star.className = "future-finale-star";
+
+    star.style.left = Math.random() * 100 + "%";
+
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.setProperty("--opacity", 0.2 + Math.random() * 0.65);
+
+    star.style.setProperty("--duration", 2 + Math.random() * 4 + "s");
+
+    star.style.setProperty("--delay", Math.random() * 4 + "s");
+
+    const size = 1 + Math.random() * 2.5;
+
+    star.style.width = size + "px";
+
+    star.style.height = size + "px";
+
+    container.appendChild(star);
+  }
+}
+
+function resetOurUniverse() {
+  console.log("🔄 Resetting Our Universe...");
+
+  /*
+   * Reset visited memories.
+   */
+
+  visitedMemories.clear();
+
+  actuallyVisitedMemories.clear();
+
+  /*
+   * Remove visited/selected states
+   * from all memory stars.
+   */
+
+  memoryStars.forEach((star) => {
+    star.classList.remove("visited", "selected");
+  });
+
+  /*
+   * Remove the final constellation state.
+   */
+
+  ourUniverse.classList.remove("final-constellation");
+
+  /*
+   * Restore the original center star.
+   */
+
+  universe.classList.remove("constellation-mode");
+
+  universe.classList.remove("our-universe-transition");
+
+  universeStar.classList.remove("final-glow", "highlight", "reveal");
+
+  universeStar.classList.remove("hidden");
+
+  /*
+   * Reset the story text.
+   */
+
+  storyLine.classList.remove("visible", "fade-out", "highlight");
+
+  /*
+   * Hide the Future finale.
+   */
+
+  const finale = document.getElementById("futureFinale");
+
+  if (finale) {
+    finale.classList.remove("visible");
+
+    const content = document.getElementById("futureFinaleContent");
+
+    if (content) {
+      content.classList.remove("visible");
+    }
+  }
+
+  /*
+   * Reset the white overlay.
+   */
+
+  const flash = document.getElementById("finaleFlash");
+
+  if (flash) {
+    flash.classList.remove("active");
+  }
+
+  /*
+   * Make sure Our Universe
+   * remains visible.
+   */
+
+  ourUniverse.classList.add("active");
+
+  console.log("🌌 Our Universe reset.");
 }

@@ -1836,9 +1836,16 @@ function showFutureFinale() {
           id="futureReturn"
           type="button"
         >
-          ✦ Back to Our Universe
+          ✦ Revisit Our Universe
         </button>
-
+ </br>
+      <button
+  class="future-return"
+  id="futureStartOver"
+  type="button"
+>
+  ✦ Start Over
+</button>
       </div>
 
     `;
@@ -1889,6 +1896,12 @@ function showFutureFinale() {
 
   futureReturn.onclick = () => {
     resetOurUniverse();
+  };
+
+  const futureStartOver = document.getElementById("futureStartOver");
+
+  futureStartOver.onclick = () => {
+    resetToGiftStart();
   };
 }
 
@@ -2004,4 +2017,78 @@ function resetOurUniverse() {
   ourUniverse.classList.add("active");
 
   console.log("🌌 Our Universe reset.");
+}
+
+function resetToGiftStart() {
+  opened = false;
+
+  scene.classList.remove("opened");
+
+  universe.classList.remove(
+    "active",
+    "camera-zoom",
+    "constellation-mode",
+    "our-universe-transition",
+  );
+
+  stars.innerHTML = "";
+  stars.classList.remove("spread", "twinkle");
+
+  universeStar.classList.remove(
+    "appear",
+    "hidden",
+    "reveal",
+    "highlight",
+    "final-glow",
+  );
+
+  storyLine.textContent = "";
+  storyLine.classList.remove("visible", "fade-out", "highlight");
+
+  ourUniverse.classList.remove(
+    "active",
+    "has-selection",
+    "entering-memory",
+    "final-constellation",
+    "universe-fade-out",
+  );
+
+  memoryIntro.classList.remove("active");
+
+  memoryScene.classList.remove(
+    "active",
+    "gallery-mode",
+    "little-things-mode",
+    "our-moments-mode",
+    "wishes-mode",
+  );
+
+  memoryStars.forEach((star) => {
+    star.classList.remove("selected", "visited", "zooming");
+  });
+
+  visitedMemories.clear();
+  actuallyVisitedMemories.clear();
+
+  selectedMemory = null;
+
+  resetWishes();
+
+  const finale = document.getElementById("futureFinale");
+
+  if (finale) {
+    finale.classList.remove("visible");
+
+    const content = document.getElementById("futureFinaleContent");
+
+    if (content) {
+      content.classList.remove("visible");
+    }
+  }
+
+  const flash = document.getElementById("finaleFlash");
+
+  if (flash) {
+    flash.classList.remove("active");
+  }
 }

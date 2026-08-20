@@ -1,0 +1,1606 @@
+const scene = document.getElementById("birthdayScene");
+const gift = document.getElementById("gift");
+
+const universe = document.getElementById("universe");
+const stars = document.getElementById("stars");
+const universeStar = document.getElementById("universeStar");
+const storyLine = document.getElementById("storyLine");
+
+const ourUniverse = document.getElementById("ourUniverse");
+const constellationLines = document.getElementById("constellationLines");
+
+const memoryIntro = document.getElementById("memoryIntro");
+
+const memoryEyebrow = document.getElementById("memoryEyebrow");
+
+const memoryTitle = document.getElementById("memoryTitle");
+
+const memoryScene = document.getElementById("memoryScene");
+
+const memoryGallery = document.getElementById("memoryGallery");
+
+const memoryGalleryTrack = document.getElementById("memoryGalleryTrack");
+
+const memoryGalleryCounter = document.getElementById("memoryGalleryCounter");
+
+const memoryGalleryHint = document.getElementById("memoryGalleryHint");
+
+const littleThings = document.getElementById("littleThings");
+
+const littleThingsStars = document.getElementById("littleThingsStars");
+
+const littleThingsEyebrow = document.getElementById("littleThingsEyebrow");
+
+const littleThingsHeading = document.getElementById("littleThingsHeading");
+
+const littleThingsMessage = document.getElementById("littleThingsMessage");
+
+const ourMoments = document.getElementById("ourMoments");
+
+const ourMomentsEyebrow = document.getElementById("ourMomentsEyebrow");
+
+const ourMomentsHeading = document.getElementById("ourMomentsHeading");
+
+const momentsTimeline = document.getElementById("momentsTimeline");
+
+const ourMomentsFinal = document.getElementById("ourMomentsFinal");
+
+const wishesScene = document.getElementById("wishesScene");
+
+const wishStar = document.getElementById("wishStar");
+
+const wishCounter = document.getElementById("wishCounter");
+
+const wishNumber = document.getElementById("wishNumber");
+
+const wishText = document.getElementById("wishText");
+
+const wishesReturn = document.getElementById("wishesReturn");
+
+const heartConstellation = document.getElementById("heartConstellation");
+
+const heartConstellationLines = document.getElementById(
+  "heartConstellationLines",
+);
+
+const sceneEyebrow = document.getElementById("sceneEyebrow");
+
+const sceneHeading = document.getElementById("sceneHeading");
+
+const sceneMessage = document.getElementById("memoryMessage");
+const memorySignature = document.getElementById("memorySignatureText");
+const memoryReturn = document.getElementById("memoryReturn");
+
+const heartPositions = [
+  { x: 50, y: 35 },
+
+  { x: 42, y: 29 },
+  { x: 33, y: 30 },
+  { x: 25, y: 36 },
+  { x: 22, y: 45 },
+  { x: 26, y: 55 },
+  { x: 34, y: 65 },
+
+  { x: 50, y: 70 }, //82
+
+  { x: 66, y: 65 },
+  { x: 74, y: 55 },
+  { x: 78, y: 45 },
+  { x: 75, y: 36 },
+  { x: 67, y: 30 },
+];
+let opened = false;
+
+/* =========================================================
+   OPEN GIFT
+========================================================= */
+
+function openGift() {
+  if (opened) return;
+
+  opened = true;
+
+  console.log("🎁 Gift clicked!");
+
+  scene.classList.add("opened");
+
+  setTimeout(() => {
+    startUniverse();
+  }, 5000);
+}
+
+/* =========================================================
+   START UNIVERSE
+========================================================= */
+
+function startUniverse() {
+  console.log("⭐ Starting universe...");
+
+  universe.classList.add("active");
+
+  createStars();
+
+  playUniverseSequence();
+}
+
+/* =========================================================
+   CREATE BACKGROUND STARS
+========================================================= */
+
+function createStars() {
+  stars.innerHTML = "";
+
+  const starCount = window.innerWidth <= 600 ? 170 : 260;
+
+  for (let i = 0; i < starCount; i++) {
+    const star = document.createElement("div");
+
+    star.className = "background-star";
+
+    // Final position
+    const finalX = Math.random() * 100;
+
+    const finalY = Math.random() * 100;
+
+    // Starting position
+    const startX = 48 + (Math.random() - 0.5) * 5;
+
+    const startY = 48 + (Math.random() - 0.5) * 5;
+
+    // Appearance
+    const size = Math.random() * 2.2 + 0.4;
+
+    const opacity = Math.random() * 0.65 + 0.2;
+
+    const glow = Math.random() * 5 + 1;
+
+    const duration = Math.random() * 3 + 2;
+
+    const delay = Math.random() * 4;
+
+    // CSS variables
+    star.style.setProperty("--final-x", `${finalX}%`);
+
+    star.style.setProperty("--final-y", `${finalY}%`);
+
+    star.style.setProperty("--start-x", `${startX}%`);
+
+    star.style.setProperty("--start-y", `${startY}%`);
+
+    star.style.setProperty("--size", `${size}px`);
+
+    star.style.setProperty("--opacity", opacity);
+
+    star.style.setProperty("--glow", `${glow}px`);
+
+    star.style.setProperty("--duration", `${duration}s`);
+
+    star.style.setProperty("--delay", `${delay}s`);
+
+    stars.appendChild(star);
+  }
+}
+
+/* =========================================================
+   MAIN CINEMATIC SEQUENCE
+========================================================= */
+
+async function playUniverseSequence() {
+  console.log("🌌 Cinematic sequence started");
+
+  /* =====================================================
+       PHASE 1
+       Tiny single star
+    ===================================================== */
+
+  await wait(500);
+
+  universeStar.classList.add("appear");
+
+  console.log("⭐ Tiny star appeared");
+
+  /*
+   * Give her a moment to notice it.
+   */
+
+  await wait(1800);
+
+  /* =====================================================
+       PHASE 2
+       HIDE MAIN STAR
+    ===================================================== */
+
+  universeStar.classList.remove("appear");
+
+  universeStar.classList.add("hidden");
+
+  console.log("🌑 Main star hidden");
+
+  await wait(800);
+
+  /* =====================================================
+       PHASE 3
+       BILLIONS OF STARS
+    ===================================================== */
+
+  showStory("There are billions of stars in the universe.", 4000);
+
+  /*
+   * The main star remains completely hidden.
+   *
+   * Only the background stars spread.
+   */
+
+  setTimeout(() => {
+    stars.classList.add("spread");
+
+    console.log("✨ Stars spreading");
+  }, 500);
+
+  await wait(5500);
+
+  /* =====================================================
+       PHASE 4
+       BILLIONS OF LITTLE LIGHTS
+    ===================================================== */
+
+  showStory("Billions of little lights...", 3200);
+
+  setTimeout(() => {
+    stars.classList.add("twinkle");
+
+    console.log("✨ Stars are blinking");
+  }, 400);
+
+  await wait(4700);
+
+  /* =====================================================
+       PHASE 5
+       BILLIONS OF STORIES
+    ===================================================== */
+
+  showStory("Billions of stories...", 3200);
+
+  /*
+   * Start the camera zoom.
+   *
+   * Main star is STILL hidden.
+   */
+
+  setTimeout(() => {
+    universe.classList.add("camera-zoom");
+
+    console.log("🔭 Camera zoom started");
+  }, 700);
+
+  await wait(3500);
+
+  /* =====================================================
+       PHASE 6
+       AND SOMEHOW...
+       
+       THIS IS WHERE THE STAR RETURNS.
+    ===================================================== */
+
+  showStory("And somehow...", 4000);
+
+  /*
+   * Bring the original star back.
+   *
+   * It starts very small and dim.
+   */
+
+  setTimeout(() => {
+    universeStar.classList.remove("hidden");
+
+    universeStar.classList.add("reveal");
+
+    console.log("⭐ Main star revealed");
+  }, 700);
+
+  /*
+   * Let the star slowly grow.
+   */
+
+  await wait(2200);
+
+  /* =====================================================
+       PHASE 7
+       STAR GETS BIGGER
+    ===================================================== */
+
+  universeStar.classList.add("highlight");
+
+  console.log("⭐ Main star growing");
+
+  await wait(2300);
+
+  /* =====================================================
+       PHASE 8
+       I FOUND YOU
+    ===================================================== */
+
+  showStory("I found you.", 3500, true);
+
+  /*
+   * Final burst of light.
+   */
+
+  universeStar.classList.add("final-glow");
+
+  console.log("✨ Main star fully revealed");
+
+  await wait(5000);
+
+  /* =====================================================
+       PHASE 9
+       AND THAT CHANGED MY UNIVERSE
+    ===================================================== */
+
+  showStory("And that changed my universe.", 4500, true);
+
+  await wait(6000);
+
+  /* =====================================================
+       PHASE 10
+       TRANSITION
+    ===================================================== */
+
+  console.log("🌌 Cinematic finished — transitioning...");
+
+  transitionToOurUniverse();
+}
+
+/* =========================================================
+   TRANSITION TO OUR UNIVERSE
+========================================================= */
+
+function transitionToOurUniverse() {
+  console.log("✨ Starting transition to Our Universe...");
+
+  if (!ourUniverse) {
+    console.error("❌ #ourUniverse was not found!");
+
+    return;
+  }
+
+  /*
+   * -----------------------------------------------
+   * STEP 1
+   *
+   * Remove the final text.
+   * -----------------------------------------------
+   */
+
+  storyLine.classList.remove("visible");
+
+  storyLine.classList.add("fade-out");
+
+  /*
+   * -----------------------------------------------
+   * STEP 2
+   *
+   * Pull the universe camera back.
+   * -----------------------------------------------
+   */
+
+  universe.classList.add("constellation-mode");
+
+  /*
+   * -----------------------------------------------
+   * STEP 3
+   *
+   * Prepare the constellation lines.
+   * -----------------------------------------------
+   */
+
+  createConstellation();
+
+  /*
+   * -----------------------------------------------
+   * STEP 4
+   *
+   * Give the viewer a moment of darkness
+   * before the constellation appears.
+   * -----------------------------------------------
+   */
+
+  setTimeout(() => {
+    ourUniverse.classList.add("active");
+
+    console.log("🌟 Our Universe appearing...");
+  }, 1400);
+}
+
+/* =========================================================
+   CREATE CONSTELLATION
+========================================================= */
+
+function createConstellation() {
+  console.log("🌟 Creating constellation...");
+
+  constellationLines.innerHTML = "";
+
+  /*
+   * The center of the constellation
+   * is our original star.
+   */
+
+  const center = {
+    x: 50,
+    y: 50,
+  };
+
+  /*
+   * Five surrounding stars.
+   *
+   * These coordinates match the CSS.
+   */
+
+  const stars = [
+    {
+      x: 50,
+      y: 31,
+    },
+
+    {
+      x: 28,
+      y: 47,
+    },
+
+    {
+      x: 72,
+      y: 47,
+    },
+
+    {
+      x: 36,
+      y: 70,
+    },
+
+    {
+      x: 64,
+      y: 70,
+    },
+  ];
+
+  /*
+   * Draw a line from the original star
+   * to every surrounding star.
+   */
+
+  stars.forEach((star, index) => {
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+
+    line.setAttribute("x1", center.x);
+
+    line.setAttribute("y1", center.y);
+
+    line.setAttribute("x2", star.x);
+
+    line.setAttribute("y2", star.y);
+
+    line.classList.add("constellation-line");
+
+    /*
+     * Each line appears slightly
+     * after the previous one.
+     */
+
+    line.style.animationDelay = `${index * 0.35}s`;
+
+    constellationLines.appendChild(line);
+  });
+
+  console.log("🌟 Constellation created!");
+}
+
+/* =========================================================
+   STORY TEXT
+========================================================= */
+
+function showStory(text, duration = 3000, highlight = false) {
+  return new Promise((resolve) => {
+    storyLine.classList.remove("visible", "fade-out", "highlight");
+
+    void storyLine.offsetWidth;
+
+    storyLine.textContent = text;
+
+    if (highlight) {
+      storyLine.classList.add("highlight");
+    }
+
+    storyLine.classList.add("visible");
+
+    setTimeout(() => {
+      storyLine.classList.remove("visible");
+
+      storyLine.classList.add("fade-out");
+
+      setTimeout(() => {
+        resolve();
+      }, 1500);
+    }, duration);
+  });
+}
+
+/* =========================================================
+   WAIT
+========================================================= */
+
+function wait(milliseconds) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
+/* =========================================================
+   MEMORY DESTINATIONS
+========================================================= */
+
+const memoryData = {
+  beginning: {
+    eyebrow: "Every universe has a beginning.",
+
+    heading: "And ours began with...",
+
+    message:
+      "I didn't know it at the time, but somewhere in that moment, my universe quietly changed.",
+
+    signature: "And somehow, I knew I wanted more moments like this.",
+  },
+
+  memories: {
+    eyebrow: "The moments I keep close.",
+
+    heading: "All the little memories...",
+
+    message: "Some moments become memories. Some memories become home.",
+
+    signature: "And I would choose every one of them again.",
+
+    gallery: [
+      {
+        image: "assets/memories/memory-1.jpg",
+
+        caption: "one of my favorite memories",
+      },
+
+      {
+        image: "assets/memories/memory-2.jpg",
+
+        caption: "another little piece of us",
+      },
+
+      {
+        image: "assets/memories/memory-3.jpg",
+
+        caption: "a moment I never want to forget",
+      },
+    ],
+  },
+
+  "little-things": {
+    eyebrow: "It's always the little things.",
+
+    heading: "The things I love about you...",
+
+    message: "It's the little things that made me fall for you.",
+
+    signature: "The things you probably don't even realize I notice.",
+
+    littleThings: [
+      "your laugh",
+
+      "the way you smile",
+
+      "the way you say my name",
+
+      "your random stories",
+
+      "your little reactions",
+
+      "the way you care",
+
+      "your silly moments",
+
+      "the way you make ordinary days special",
+    ],
+  },
+
+  // moments: {
+  //   eyebrow: "Some moments stay forever.",
+
+  //   heading: "Our favorite moments...",
+
+  //   message:
+  //     "If I could keep any moments forever, these would be some of them.",
+
+  //   signature: "Some moments are worth keeping forever.",
+  // },
+
+  "our-moments": {
+    eyebrow: "OUR MOMENTS",
+
+    heading: "Some moments become memories.",
+
+    final: "And if I could go back and live them all again, I would.",
+
+    moments: [
+      {
+        date: "The Beginning",
+
+        title: "When we first met",
+
+        story: "The moment our story quietly began.",
+      },
+
+      {
+        date: "Our First Conversations",
+
+        title: "When talking to you became my favorite thing",
+
+        story: "Somehow, the conversations never felt long enough.",
+      },
+
+      {
+        date: "A Little Closer",
+
+        title: "When I realized you were becoming special",
+
+        story:
+          "Without even noticing, you started becoming part of my everyday thoughts.",
+      },
+
+      {
+        date: "One of Those Days",
+
+        title: "A moment I'll always remember",
+
+        story:
+          "One ordinary moment that somehow became extraordinary because it was with you.",
+      },
+
+      {
+        date: "Us",
+
+        title: "And here we are",
+
+        story: "Still creating little moments together.",
+      },
+    ],
+  },
+
+  // future: {
+  //   eyebrow: "And there's still so much ahead.",
+
+  //   heading: "Our future...",
+
+  //   message:
+  //     "I don't know everything that comes next. But I know who I want beside me.",
+
+  //   signature:
+  //     "And I hope there are still a billion more moments waiting for us.",
+  // },
+
+  wishes: {
+    eyebrow: "My wishes for you...",
+    wishes: [
+      "I wish you more days that make you genuinely happy.",
+
+      "I wish you always remember how incredibly loved you are.",
+
+      "I wish you courage whenever life feels uncertain.",
+
+      "I wish you keep chasing the things that make your eyes light up.",
+
+      "I wish you little moments that turn into your favorite memories.",
+
+      "I wish you laughter on even the ordinary days.",
+
+      "I wish you always have someone beside you when you need one.",
+
+      "I wish you never forget how amazing you are.",
+
+      "I wish you find happiness in the smallest things.",
+
+      "I wish every new chapter brings you something beautiful.",
+
+      "I wish I can keep making you smile for many birthdays to come.",
+
+      "I wish we keep finding our way back to each other.",
+
+      "My 13th wish is simply this: that I get to keep making memories with you.",
+    ],
+  },
+};
+
+/* =========================================================
+   MEMORY STAR INTERACTION
+========================================================= */
+
+const memoryStars = document.querySelectorAll(".memory-star");
+
+let selectedMemory = null;
+
+memoryStars.forEach((star) => {
+  star.addEventListener("click", () => {
+    const memory = star.dataset.memory;
+
+    /*
+     * -----------------------------------------
+     * FIRST TAP
+     * -----------------------------------------
+     */
+
+    if (selectedMemory !== memory) {
+      selectMemory(star, memory);
+
+      return;
+    }
+
+    /*
+     * -----------------------------------------
+     * SECOND TAP
+     * -----------------------------------------
+     */
+
+    enterMemory(memory);
+  });
+});
+
+function selectMemory(star, memory) {
+  const data = memoryData[memory];
+
+  if (!data) {
+    console.warn("Unknown memory:", memory);
+
+    return;
+  }
+
+  /*
+   * Remove previous selection.
+   */
+
+  memoryStars.forEach((otherStar) => {
+    otherStar.classList.remove("selected");
+  });
+
+  /*
+   * Select this star.
+   */
+
+  star.classList.add("selected");
+
+  ourUniverse.classList.add("has-selection");
+
+  /*
+   * Update the text.
+   */
+
+  memoryEyebrow.textContent = data.eyebrow;
+
+  memoryTitle.textContent = data.title;
+
+  /*
+   * Show the destination.
+   */
+
+  memoryIntro.classList.add("active");
+
+  selectedMemory = memory;
+
+  console.log("⭐ Selected:", data.title);
+}
+
+function enterMemory(memory) {
+  const data = memoryData[memory];
+
+  if (!data) return;
+
+  console.log("🚀 Entering:", data.title);
+
+  /*
+   * Hide the destination text.
+   */
+
+  memoryIntro.classList.remove("active");
+
+  /*
+   * Dim the constellation.
+   */
+
+  ourUniverse.classList.add("entering-memory");
+
+  /*
+   * Find the selected star.
+   */
+
+  const selectedStar = document.querySelector(
+    `.memory-star[data-memory="${memory}"]`,
+  );
+
+  if (selectedStar) {
+    selectedStar.classList.add("zooming");
+  }
+
+  /*
+   * Give the zoom animation time
+   * before opening the actual memory.
+   */
+
+  setTimeout(() => {
+    openMemory(memory);
+  }, 1800);
+}
+
+function openMemory(memory) {
+  /* Reset special memory modes */
+
+  memoryScene.classList.remove(
+    "gallery-mode",
+    "little-things-mode",
+    "our-moments-mode",
+    "wishes-mode",
+  );
+
+  littleThingsStars.innerHTML = "";
+  const data = memoryData[memory];
+
+  if (!data) return;
+
+  console.log("💫 Opening memory:", data.title);
+
+  /*
+   * Make sure we're starting
+   * from the beginning of the scene.
+   */
+
+  memoryScene.classList.remove("active");
+
+  /*
+   * Update the content.
+   */
+
+  sceneEyebrow.textContent = data.eyebrow;
+
+  sceneHeading.textContent = data.heading;
+
+  sceneMessage.textContent = data.message;
+
+  memorySignature.textContent = data.signature;
+
+  /*
+   * Handle gallery memories.
+   */
+
+  if (data.gallery && data.gallery.length) {
+    createMemoryGallery(data.gallery);
+
+    memoryScene.classList.add("gallery-mode");
+  } else {
+    memoryScene.classList.remove("gallery-mode");
+  }
+
+  /*
+   * Little Things
+   */
+
+  if (data.littleThings && data.littleThings.length) {
+    littleThingsEyebrow.textContent = data.eyebrow;
+
+    littleThingsHeading.textContent = data.heading;
+
+    littleThingsMessage.textContent = data.message;
+
+    createLittleThings(data.littleThings);
+
+    memoryScene.classList.add("little-things-mode");
+  } else {
+    memoryScene.classList.remove("little-things-mode");
+  }
+
+  /*
+   * Handle Little Things
+   */
+
+  if (data.littleThings && data.littleThings.length) {
+    littleThingsEyebrow.textContent = data.eyebrow;
+
+    littleThingsHeading.textContent = data.heading;
+
+    littleThingsMessage.textContent = data.message;
+
+    createLittleThings(data.littleThings);
+
+    /*
+     * Hide normal memory content.
+     */
+
+    memoryScene.classList.add("little-things-mode");
+  }
+
+  /*
+   * Show the memory scene.
+   */
+
+  /*
+   * Handle Our Moments.
+   */
+
+  if (data.moments && data.moments.length) {
+    ourMomentsEyebrow.textContent = data.eyebrow;
+
+    ourMomentsHeading.textContent = data.heading;
+
+    ourMomentsFinal.textContent = data.final;
+
+    createMomentsTimeline(data.moments);
+
+    memoryScene.classList.add("our-moments-mode");
+  }
+
+  if (data.wishes && data.wishes.length) {
+    openWishes(data);
+
+    memoryScene.classList.add("wishes-mode");
+  }
+
+  setTimeout(() => {
+    memoryScene.classList.add("active");
+  }, 150);
+}
+function resetMemoryScene() {
+  ourUniverse.classList.remove("entering-memory", "has-selection");
+
+  memoryIntro.classList.remove("active");
+
+  memoryScene.classList.remove(
+    "gallery-mode",
+    "little-things-mode",
+    "our-moments-mode",
+  );
+
+  littleThingsStars.innerHTML = "";
+
+  momentsTimeline.innerHTML = "";
+
+  memoryStars.forEach((star) => {
+    star.classList.remove("selected", "zooming");
+  });
+
+  ourMomentsFinal.classList.remove("visible");
+
+  selectedMemory = null;
+}
+
+function returnToUniverse() {
+  console.log("🌌 Returning to Our Universe...");
+
+  /*
+   * Fade out memory scene
+   */
+
+  memoryScene.classList.remove("active");
+
+  /*
+   * Wait for fade-out
+   */
+
+  setTimeout(() => {
+    resetMemoryScene();
+
+    console.log("🌟 Our Universe restored");
+  }, 900);
+}
+
+/* =========================================================
+   GIFT CLICK
+========================================================= */
+
+gift.addEventListener("click", openGift);
+
+/* =========================================================
+   KEYBOARD
+========================================================= */
+
+function createMemoryGallery(gallery) {
+  memoryGalleryTrack.innerHTML = "";
+
+  gallery.forEach((memory, index) => {
+    const item = document.createElement("div");
+
+    item.className = "memory-gallery-item";
+
+    item.innerHTML = `
+
+                <img
+                    src="${memory.image}"
+                    alt="${memory.caption}"
+                    draggable="false"
+                >
+
+                <div
+                    class="memory-gallery-caption"
+                >
+                    ${memory.caption}
+                </div>
+
+            `;
+
+    memoryGalleryTrack.appendChild(item);
+  });
+
+  /*
+   * Reset to first photo.
+   */
+
+  memoryGalleryTrack.scrollLeft = 0;
+
+  memoryGalleryCounter.textContent = `1 / ${gallery.length}`;
+
+  /*
+   * Show swipe hint only initially.
+   */
+
+  memoryGalleryHint.style.display = gallery.length > 1 ? "block" : "none";
+}
+
+function createLittleThings(things) {
+  littleThingsStars.innerHTML = "";
+
+  const positions = [
+    { x: 50, y: 23 },
+
+    { x: 17, y: 28 },
+
+    { x: 83, y: 28 },
+
+    { x: 12, y: 46 },
+
+    { x: 88, y: 46 },
+
+    { x: 18, y: 66 },
+
+    { x: 82, y: 66 },
+
+    { x: 50, y: 72 },
+  ];
+
+  things.forEach((thing, index) => {
+    const element = document.createElement("div");
+
+    element.className = "little-thing";
+
+    element.textContent = thing;
+
+    const position = positions[index % positions.length];
+
+    element.style.left = `${position.x}%`;
+
+    element.style.top = `${position.y}%`;
+
+    /*
+     * Explicit initial state.
+     */
+
+    element.style.opacity = "0";
+
+    element.style.transform = "translate(-50%, -50%) scale(0.7)";
+
+    littleThingsStars.appendChild(element);
+
+    /*
+     * Reveal one at a time.
+     */
+
+    setTimeout(
+      () => {
+        element.style.transition =
+          "opacity 0.9s ease, transform 0.9s cubic-bezier(.22,1,.36,1)";
+
+        element.style.opacity = "1";
+
+        element.style.transform = "translate(-50%, -50%) scale(1)";
+      },
+      1500 + index * 650,
+    );
+  });
+}
+
+function createMomentsTimeline(moments) {
+  momentsTimeline.innerHTML = "";
+
+  moments.forEach((moment, index) => {
+    const item = document.createElement("div");
+
+    item.className = "moment";
+
+    item.innerHTML = `
+
+                <div class="moment-dot"></div>
+
+                <div class="moment-card">
+
+                    <div class="moment-date">
+                        ${moment.date}
+                    </div>
+
+                    <div class="moment-title">
+                        ${moment.title}
+                    </div>
+
+                    <div class="moment-story">
+                        ${moment.story}
+                    </div>
+
+                </div>
+
+            `;
+
+    momentsTimeline.appendChild(item);
+  });
+
+  /*
+   * Reveal moments as they enter
+   * the phone viewport.
+   */
+
+  setupMomentObserver();
+}
+
+function setupMomentObserver() {
+  const items = momentsTimeline.querySelectorAll(".moment");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    },
+    {
+      root: ourMoments,
+
+      threshold: 0.25,
+    },
+  );
+
+  items.forEach((item) => {
+    observer.observe(item);
+  });
+}
+
+let currentWish = 0;
+let wishesList = [];
+
+function resetWishes() {
+  currentWish = 0;
+
+  wishesList = [];
+
+  wishCounter.textContent = "0 / 13";
+
+  wishNumber.textContent = "";
+
+  wishText.textContent = "";
+
+  wishNumber.classList.remove("show");
+
+  wishText.classList.remove("show");
+
+  wishesScene.classList.remove("final-wish");
+}
+
+function openWishes(data) {
+  resetWishes();
+
+  wishesList = data.wishes || [];
+
+  wishCounter.textContent = "0 / " + wishesList.length;
+}
+
+function createShootingStar() {
+  const star = document.createElement("div");
+
+  star.className = "shooting-star";
+
+  star.style.left = 40 + Math.random() * 20 + "%";
+
+  star.style.top = 40 + Math.random() * 20 + "%";
+
+  wishesScene.appendChild(star);
+
+  setTimeout(() => {
+    star.remove();
+  }, 1100);
+}
+
+gift.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+
+    openGift();
+  }
+});
+
+wishesReturn.addEventListener("click", () => {
+  resetWishes();
+
+  memoryScene.classList.remove("wishes-mode");
+
+  /*
+   * Use your existing function
+   * that returns to Our Universe.
+   */
+
+  transitionToOurUniverse();
+});
+
+memoryScene.addEventListener("click", function (event) {
+  const returnButton = event.target.closest("#memoryReturn");
+
+  if (!returnButton) {
+    return;
+  }
+
+  console.log("🔙 RETURN BUTTON CLICKED!");
+
+  returnToUniverse();
+});
+
+memoryScene.addEventListener(
+  "touchend",
+  function (event) {
+    const returnButton = event.target.closest("#memoryReturn");
+
+    if (!returnButton) {
+      return;
+    }
+
+    event.preventDefault();
+
+    console.log("📱 RETURN BUTTON TOUCHED!");
+
+    returnToUniverse();
+  },
+  {
+    passive: false,
+  },
+);
+
+memoryGalleryTrack.addEventListener("scroll", () => {
+  const items = memoryGalleryTrack.querySelectorAll(".memory-gallery-item");
+
+  if (!items.length) return;
+
+  const scrollLeft = memoryGalleryTrack.scrollLeft;
+
+  const itemWidth = memoryGalleryTrack.clientWidth + 20;
+
+  const index = Math.round(scrollLeft / itemWidth);
+
+  memoryGalleryCounter.textContent = `${index + 1} / ${items.length}`;
+
+  /*
+   * Hide hint after first swipe.
+   */
+
+  if (index > 0) {
+    memoryGalleryHint.style.display = "none";
+  }
+});
+
+// wishStar.addEventListener("click", () => {
+//   if (currentWish >= wishesList.length) {
+//     return;
+//   }
+
+//   currentWish++;
+
+//   /* Shooting star */
+
+//   createShootingStar();
+
+//   /* Star animation */
+
+//   wishStar.classList.remove("revealing");
+
+//   void wishStar.offsetWidth;
+
+//   wishStar.classList.add("revealing");
+
+//   /* Remove previous text */
+
+//   wishNumber.classList.remove("show");
+
+//   wishText.classList.remove("show");
+
+//   setTimeout(() => {
+//     wishNumber.textContent = "WISH " + currentWish;
+
+//     wishText.textContent = wishesList[currentWish - 1];
+
+//     wishCounter.textContent = currentWish + " / " + wishesList.length;
+
+//     wishNumber.classList.add("show");
+
+//     wishText.classList.add("show");
+
+//     /* Final wish */
+
+//     if (currentWish === wishesList.length) {
+//       wishesScene.classList.add("final-wish");
+//     }
+//   }, 250);
+// });
+
+wishStar.addEventListener("click", revealNextWish);
+
+function revealNextWish() {
+  if (currentWish >= wishesList.length) {
+    return;
+  }
+
+  const isFirstWish = currentWish === 0;
+
+  currentWish++;
+
+  /*
+   * Every wish after the first:
+   * launch the current star.
+   */
+
+  if (!isFirstWish) {
+    launchWishStar();
+  }
+
+  /*
+   * Shooting star trail.
+   */
+
+  createShootingStar();
+
+  /*
+   * Star pulse.
+   */
+
+  wishStar.classList.remove("revealing");
+
+  void wishStar.offsetWidth;
+
+  wishStar.classList.add("revealing");
+
+  /*
+   * Hide previous wish.
+   */
+
+  wishNumber.classList.remove("show");
+
+  wishText.classList.remove("show");
+
+  setTimeout(
+    () => {
+      wishNumber.textContent = "WISH " + currentWish;
+
+      wishText.textContent = wishesList[currentWish - 1];
+
+      wishCounter.textContent = currentWish + " / " + wishesList.length;
+
+      wishNumber.classList.add("show");
+
+      wishText.classList.add("show");
+
+      if (currentWish === 1) {
+        setTimeout(() => {
+          createWishTrailStar(0);
+        }, 500);
+      }
+      /*
+       * Final wish.
+       */
+
+      if (currentWish === wishesList.length) {
+        wishesScene.classList.add("final-wish");
+
+        /*
+         * Give the final star time to
+         * reach its heart position.
+         */
+
+        // setTimeout(() => {
+        //   /*
+        //    * Create all connecting lines.
+        //    */
+
+        //   createHeartConstellationLines();
+
+        //   /*
+        //    * Start drawing them.
+        //    */
+
+        //   const lines = heartConstellationLines.querySelectorAll(
+        //     ".heart-constellation-line",
+        //   );
+
+        //   lines.forEach((line, index) => {
+        //     setTimeout(() => {
+        //       line.classList.add("drawing");
+        //     }, index * 100);
+        //   });
+
+        //   /*
+        //    * Activate the completed
+        //    * constellation glow.
+        //    */
+
+        //   setTimeout(
+        //     () => {
+        //       wishesScene.classList.add("heart-complete");
+        //     },
+        //     lines.length * 100 + 900,
+        //   );
+        // }, 900);
+
+        setTimeout(() => {
+          revealHeartConstellation();
+        }, 1000);
+
+        return;
+      }
+      /*
+       * After the old star finishes
+       * flying away, create a new one.
+       */
+
+      if (!isFirstWish) {
+        setTimeout(createNextWishStar, 700);
+      }
+    },
+    isFirstWish ? 250 : 900,
+  );
+}
+
+function launchWishStar() {
+  /*
+   * The current wish becomes a permanent
+   * point in the heart constellation.
+   */
+
+  createWishTrailStar(currentWish - 1);
+
+  /*
+   * Launch the active star upward.
+   */
+
+  wishStar.classList.remove("new-star", "revealing");
+
+  void wishStar.offsetWidth;
+
+  wishStar.classList.add("launching");
+}
+
+function createNextWishStar() {
+  wishStar.classList.remove("launching", "new-star", "revealing");
+
+  wishStar.style.transform = "translate(-50%, -50%) scale(0)";
+
+  wishStar.style.opacity = "0";
+
+  void wishStar.offsetWidth;
+
+  wishStar.style.transform = "";
+
+  wishStar.style.opacity = "";
+
+  wishStar.classList.add("new-star");
+
+  wishStar.style.pointerEvents = "auto";
+}
+
+function createWishTrailStar(starIndex) {
+  const position = heartPositions[starIndex];
+
+  if (!position) {
+    return;
+  }
+
+  const star = document.createElement("div");
+
+  star.className = "wish-trail-star";
+
+  /*
+   * Start from the active star.
+   */
+
+  star.style.left = "50%";
+
+  star.style.top = "47%";
+
+  wishesScene.appendChild(star);
+
+  /*
+   * Let the browser render
+   * the starting position first.
+   */
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      star.style.left = position.x + "%";
+
+      star.style.top = position.y + "%";
+
+      star.style.setProperty("--twinkle-delay", Math.random() * 2.5 + "s");
+
+      star.style.setProperty(
+        "--twinkle-duration",
+        1.8 + Math.random() * 1.8 + "s",
+      );
+
+      star.classList.add("visible");
+
+      // star.style.setProperty("--twinkle-delay", Math.random() * 2.5 + "s");
+
+      // star.style.setProperty(
+      //   "--twinkle-duration",
+      //   1.8 + Math.random() * 1.8 + "s",
+      // );
+    });
+  });
+}
+function createHeartConstellationLines() {
+  heartConstellationLines.innerHTML = "";
+
+  for (let i = 0; i < heartPositions.length; i++) {
+    const current = heartPositions[i];
+
+    /*
+     * Connect this star to the next one.
+     *
+     * The final star connects back
+     * to the first star.
+     */
+
+    const next = heartPositions[(i + 1) % heartPositions.length];
+
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+
+    line.classList.add("heart-constellation-line");
+
+    line.setAttribute("x1", current.x);
+
+    line.setAttribute("y1", current.y);
+
+    line.setAttribute("x2", next.x);
+
+    line.setAttribute("y2", next.y);
+
+    heartConstellationLines.appendChild(line);
+  }
+}
+
+function revealHeartConstellation() {
+  createHeartConstellationLines();
+
+  const lines = heartConstellationLines.querySelectorAll(
+    ".heart-constellation-line",
+  );
+
+  lines.forEach((line, index) => {
+    setTimeout(() => {
+      line.classList.add("visible");
+    }, index * 140);
+  });
+
+  /*
+   * Start the overall heart glow
+   * after the lines have appeared.
+   */
+
+  setTimeout(
+    () => {
+      wishesScene.classList.add("heart-complete");
+    },
+    lines.length * 140 + 500,
+  );
+}

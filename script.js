@@ -586,15 +586,15 @@ const memoryData = {
     heading: "And ours began with...",
 
     message:
-      "I didn't know it at the time, but somewhere in that moment, my universe quietly changed.",
+      "I didn't know it at the time, but this was the beginning of something beautiful that would change my life forever.",
 
     signature: "And somehow, I knew I wanted more moments like this.",
   },
 
   memories: {
-    eyebrow: "The moments I keep close.",
+    eyebrow: "My Favorite memories with you.",
 
-    heading: "All the little memories...",
+    heading: "Some of my best memories with you...",
 
     message: "Some moments become memories. Some memories become home.",
 
@@ -622,7 +622,7 @@ const memoryData = {
   },
 
   "little-things": {
-    eyebrow: "It's always the little things.",
+    eyebrow: "The little things.",
 
     heading: "The things I love about you...",
 
@@ -639,64 +639,80 @@ const memoryData = {
 
       "your random stories",
 
-      "your little reactions",
+      "your OA reactions",
 
       "the way you care",
 
-      "your silly moments",
+      "your mala in ambot moments",
 
-      "the way you make ordinary days special",
+      "the way you make my ordinary days special",
     ],
   },
 
   "our-moments": {
-    eyebrow: "OUR MOMENTS",
+    eyebrow: "OUR JOURNEY",
 
-    heading: "Some moments become memories.",
+    heading: "Malayo pa, Pero Malayo na.",
 
     final: "And if I could go back and live them all again, I would.",
 
     moments: [
       {
-        date: "The Beginning",
+        date: "The Beginning: High School Days",
 
         title: "When we first met",
 
-        story: "The moment our story quietly began.",
+        story: "Read",
+
+        fullStory:
+          'The first time i saw you, i immediately thought "Kunta ka-klase ko ikaw", and fortunately we were in the same class. I was happy to have you as my classmate, but i never thought that we would be more than that, labi na never ko pa ikaw nakilala or naimdan throughout my high school life.',
       },
 
       {
-        date: "Our First Conversations",
+        date: "What made me really fall for you",
 
-        title: "When talking to you became my favorite thing",
+        title: "Your Laugh",
 
-        story: "Somehow, the conversations never felt long enough.",
+        // story: "Somehow, the conversations never felt long enough.",
+        story: "Read",
+
+        fullStory:
+          "I remember the first time I heard your laugh. It was so genuine and infectious that it immediately brightened my day. Over time, I realized that your laugh wasn't just a sound; it was a reflection of your joy, your kindness, and your unique personality. Every time I hear it, I feel a warmth in my heart and a sense of comfort that only you can provide. Hearing your laugh has become my motivation to love you even more, i wanted to be the one who makes you laugh, and i wanted to be the reason behind that beautiful sound.",
       },
 
       {
-        date: "A Little Closer",
+        date: "The Challenges",
 
-        title: "When I realized you were becoming special",
+        title: "We were the only ones who know how much we've been through.",
 
-        story:
-          "Without even noticing, you started becoming part of my everyday thoughts.",
+        // story:
+        //   "Without even noticing, you started becoming part of my everyday thoughts.",
+        story: "Read",
+        fullStory:
+          "Throughout our early years, daramo at gin agian nga challenges nga nag testing san aton patience, understanding, ngan commitment sa isa't isa. From misunderstandings to long-distance struggles, we navigated through it all with resilience and love. Each challenge we overcame strengthened our bond and deepened our appreciation for one another. We're starting to learn to communicate better, support each other unconditionally, and cherish the moments we shared. Diri ini naging masayon, pero I'm glad to have you by my side, and I promise to be by yours.",
       },
 
+      // {
+      //   date: "One of Those Days",
+
+      //   title: "A moment I'll always remember",
+
+      //   // story:
+      //   //   "One ordinary moment that somehow became extraordinary because it was with you.",
+      //   story: "Read",
+      //   fullStory:
+      //     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      // },
+
       {
-        date: "One of Those Days",
+        date: "And here we are",
 
-        title: "A moment I'll always remember",
+        title: "The Present",
 
-        story:
-          "One ordinary moment that somehow became extraordinary because it was with you.",
-      },
-
-      {
-        date: "Us",
-
-        title: "And here we are",
-
-        story: "Still creating little moments together.",
+        // story: "Still creating little moments together.",
+        story: "Read",
+        fullStory:
+          "Looking back on our journey, We have achieve so many things together, Overcome so many challenges, and Created countless memories. The present is the proof of our journey, a reflection san aton love, patience, sacrifices, ngan effort nga nag dara saat kun hain kit niyan.",
       },
     ],
   },
@@ -706,37 +722,37 @@ const memoryData = {
     wishes: [
       "I wish you more days that make you genuinely happy.",
 
-      "I wish you always remember how incredibly loved you are.",
-
-      "I wish you courage whenever life feels uncertain.",
-
-      "I wish you keep chasing the things that make your eyes light up.",
-
-      "I wish you little moments that turn into your favorite memories.",
-
       "I wish you laughter on even the ordinary days.",
-
-      "I wish you always have someone beside you when you need one.",
 
       "I wish you find happiness in the smallest things.",
 
+      "I wish you little moments that turn into your favorite memories.",
+
+      "I wish you always remember how beautiful you are and how incredibly loved you are.",
+
+      "I wish you courage whenever life feels uncertain.",
+
+      "I wish you achieve your dreams and become everything you hope to be.",
+
       "I wish every new chapter brings you something beautiful.",
+
+      "I wish you never feel alone, especially on the days when life feels heavy.",
 
       "I wish I can keep making you smile for many birthdays to come.",
 
-      "I wish we keep finding our way back to each other.",
+      "I wish we keep finding our way back to each other, no matter where life takes us.",
 
-      "My 12th wish is simply this: that I get to keep making memories with you.",
+      "My last wish is simply this: that I get to keep making memories with you.",
     ],
   },
 
   future: {
-    eyebrow: "And there's still so much ahead.",
+    eyebrow: "There's still so much ahead of us.",
 
     heading: "Our future...",
 
     message:
-      "I don't know everything that comes next. But I know who I want beside me.",
+      "Harayo na at gin agian, pero daramo pa at aagian, daramo pa at ma didiscover, daramo pa at ig eexplore, daramo pa at ma aachieve, daramo pa at ig cecelebrate nga mga wins, daramo pa at ig eenjoy nga mga moments, daramo pa at igsishare nga mga chika, daramo pa at mahibabaruan, daramo pa at hihimuon, daramo pa at kakadtuan nga mga lugar. I want to do all of these things with you. I want to be with you for the rest of my life. Happy Birthday Janneth! 🎂🎉, I love you so much and I hope you enjoy this little gift I made for you, and I hope it reminded you of how much I love you and how much you mean to me. I love you again and always. Enjoy your day. :)",
 
     signature:
       "And I hope there are still a billion more moments waiting for us.",
@@ -1228,9 +1244,15 @@ function createMomentsTimeline(moments) {
                         ${moment.title}
                     </div>
 
-                    <div class="moment-story">
-                        ${moment.story}
-                    </div>
+                   <div class="moment-story">
+    ${
+      moment.fullStory
+        ? `<button class="moment-read" type="button" data-moment-index="${index}">
+             ${moment.story}
+           </button>`
+        : moment.story
+    }
+</div>
 
                 </div>
 
@@ -1245,6 +1267,69 @@ function createMomentsTimeline(moments) {
    */
 
   setupMomentObserver();
+
+  momentsTimeline.querySelectorAll(".moment-read").forEach((button) => {
+    button.addEventListener("click", () => {
+      const moment = moments[Number(button.dataset.momentIndex)];
+
+      openMomentModal(moment);
+    });
+  });
+}
+
+function openMomentModal(moment) {
+  let modal = document.getElementById("momentModal");
+
+  if (!modal) {
+    modal = document.createElement("div");
+
+    modal.id = "momentModal";
+
+    modal.className = "moment-modal";
+
+    modal.innerHTML = `
+      <div class="moment-modal-backdrop" data-close-moment-modal></div>
+
+      <div class="moment-modal-panel">
+        <button
+          class="moment-modal-close"
+          type="button"
+          data-close-moment-modal
+          aria-label="Close"
+        >
+          ×
+        </button>
+
+        <div class="moment-modal-date" id="momentModalDate"></div>
+
+        <div class="moment-modal-title" id="momentModalTitle"></div>
+
+        <div class="moment-modal-text" id="momentModalText"></div>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    modal.addEventListener("click", (event) => {
+      if (event.target.closest("[data-close-moment-modal]")) {
+        closeMomentModal();
+      }
+    });
+  }
+
+  document.getElementById("momentModalDate").textContent = moment.date;
+  document.getElementById("momentModalTitle").textContent = moment.title;
+  document.getElementById("momentModalText").textContent = moment.fullStory;
+
+  modal.classList.add("visible");
+}
+
+function closeMomentModal() {
+  const modal = document.getElementById("momentModal");
+
+  if (modal) {
+    modal.classList.remove("visible");
+  }
 }
 
 function setupMomentObserver() {
@@ -1671,122 +1756,6 @@ async function completeOurUniverse() {
   showFutureFinale();
 }
 
-// function showFutureFinale(flash) {
-//   const data = memoryData.future;
-
-//   if (!data) {
-//     console.error("❌ Future memory is missing.");
-
-//     flash.classList.remove("active");
-
-//     return;
-//   }
-
-//   /*
-//    * Create the finale container.
-//    */
-
-//   let finale = document.getElementById("futureFinale");
-
-//   if (!finale) {
-//     finale = document.createElement("section");
-
-//     finale.id = "futureFinale";
-
-//     finale.className = "future-finale";
-
-//     finale.innerHTML = `
-
-//       <div
-//         class="future-finale-stars"
-//         id="futureFinaleStars"
-//       ></div>
-
-//       <div
-//         class="future-finale-content"
-//         id="futureFinaleContent"
-//       >
-
-//         <div
-//           class="future-finale-eyebrow"
-//           id="futureFinaleEyebrow"
-//         ></div>
-
-//         <h2
-//           class="future-finale-heading"
-//           id="futureFinaleHeading"
-//         ></h2>
-
-//         <p
-//           class="future-finale-message"
-//           id="futureFinaleMessage"
-//         ></p>
-
-//         <p
-//           class="future-finale-signature"
-//           id="futureFinaleSignature"
-//         ></p>
-
-//         <button
-//   class="future-return"
-//   id="futureReturn"
-//   type="button"
-// >
-//   ✦ Revisit Our Universe
-// </button>
-
-//       </div>
-
-//     `;
-
-//     scene.appendChild(finale);
-//   }
-//   const futureReturn = document.getElementById("futureReturn");
-
-//   futureReturn.onclick = () => {
-//     resetOurUniverse();
-//   };
-
-//   /*
-//    * Fill in Future content.
-//    */
-
-//   document.getElementById("futureFinaleEyebrow").textContent = data.eyebrow;
-
-//   document.getElementById("futureFinaleHeading").textContent = data.heading;
-
-//   document.getElementById("futureFinaleMessage").textContent = data.message;
-
-//   document.getElementById("futureFinaleSignature").textContent = data.signature;
-
-//   /*
-//    * Create the new background stars.
-//    */
-
-//   createFutureStars();
-
-//   /*
-//    * Start fading from white
-//    * back into space.
-//    */
-
-//   finale.classList.add("visible");
-
-//   setTimeout(() => {
-//     flash.classList.remove("active");
-//   }, 100);
-
-//   /*
-//    * Finally reveal the words.
-//    */
-
-//   setTimeout(() => {
-//     document.getElementById("futureFinaleContent").classList.add("visible");
-//   }, 2500);
-
-//   console.log("🌌 Future finale started.");
-// }
-
 function showFutureFinale() {
   console.log("🌌 Future finale started.");
 
@@ -1894,7 +1863,7 @@ function showFutureFinale() {
 
   setTimeout(() => {
     document.getElementById("futureFinaleContent").classList.add("visible");
-  }, 1800);
+  }, 5000);
 
   /*
    * Back button

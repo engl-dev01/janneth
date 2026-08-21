@@ -535,7 +535,7 @@ function createConstellation() {
 
 function showStory(text, duration = 3000, highlight = false) {
   return new Promise((resolve) => {
-    storyLine.classList.remove("visible", "fade-out", "highlight");
+    storyLine.classList.remove("visible", "fade-out", "highlight", "lower");
 
     void storyLine.offsetWidth;
 
@@ -543,6 +543,14 @@ function showStory(text, duration = 3000, highlight = false) {
 
     if (highlight) {
       storyLine.classList.add("highlight");
+    }
+
+    if (
+      text === "And somehow..." ||
+      text === "I found you." ||
+      text === "And that changed my universe."
+    ) {
+      storyLine.classList.add("lower");
     }
 
     storyLine.classList.add("visible");

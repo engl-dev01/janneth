@@ -267,6 +267,18 @@ body {
 
   z-index: 6;
 }
+.ribbon-diagonal {
+  position: absolute;
+
+  left: 170px;
+  top: 48px;
+  width: 31px;
+  height: 28px;
+
+  background: linear-gradient(180deg, #e9bd5c, #ffe49a, #d8a940);
+
+  z-index: 6;
+}
 
 /* =========================================================
    LID
@@ -295,8 +307,8 @@ body {
 .lid-top {
   position: absolute;
 
-  left: 0;
-  top: 0;
+  left: 8px;
+  top: 10px;
 
   width: 205px;
   height: 45px;
@@ -331,8 +343,8 @@ body {
 .bow {
   position: absolute;
 
-  left: 64px;
-  top: -35px;
+  left: 53px;
+  top: -21px;
 
   width: 80px;
   height: 50px;
@@ -360,13 +372,13 @@ body {
 .bow-left {
   left: 0;
 
-  transform: rotate(-25deg);
+  transform: rotate(13deg);
 }
 
 .bow-right {
   right: 0;
 
-  transform: rotate(25deg);
+  transform: rotate(350deg);
 }
 
 .bow-knot {
@@ -435,7 +447,7 @@ body {
 .after-message {
   position: absolute;
 
-  bottom: 12%;
+  bottom: 23%;
 
   text-align: center;
 
@@ -595,7 +607,7 @@ body {
   }
 
   .after-message {
-    bottom: 9%;
+    bottom: 23%;
     padding: 0 25px;
   }
 }
@@ -902,6 +914,13 @@ body {
   transform: translateY(-20px);
 }
 
+.story-line.lower.visible {
+  transform: translateY(100px);
+}
+
+.story-line.lower.fade-out {
+  transform: translateY(90px);
+}
 /* =========================================================
    SPECIAL FINAL TEXT
 ========================================================= */
@@ -1159,8 +1178,8 @@ body {
 }
 
 .memory-star-4 {
-  left: 36%;
-  top: 70%;
+  left: 33%;
+  top: 66%;
 }
 
 .memory-star-5 {
@@ -1572,27 +1591,27 @@ body {
 @media (max-width: 600px) {
   .memory-star-1 {
     left: 50%;
-    top: 34%;
+    top: 35%;
   }
 
   .memory-star-2 {
-    left: 22%;
+    left: 20%;
     top: 48%;
   }
 
   .memory-star-3 {
-    left: 78%;
+    left: 80%;
     top: 48%;
   }
 
   .memory-star-4 {
-    left: 30%;
-    top: 67%;
+    left: 33%;
+    top: 66%;
   }
 
   .memory-star-5 {
-    left: 70%;
-    top: 67%;
+    left: 68%;
+    top: 66%;
   }
 }
 

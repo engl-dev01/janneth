@@ -683,7 +683,7 @@ const memoryData = {
       {
         date: "The Challenges",
 
-        title: "We were the only ones who know how much we've been through.",
+        title: "We were the only ones who knew how much we've been through.",
 
         // story:
         //   "Without even noticing, you started becoming part of my everyday thoughts.",
